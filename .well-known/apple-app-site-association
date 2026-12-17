@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["TEAMID.studio.acw.publicspirit"],
+        "components": [
+          { "/": "/coach/*", "comment": "A coach's page" },
+          { "/": "/invite/*", "comment": "An invite to become a coach" }
+        ]
+      }
+    ]
+  }
+}
