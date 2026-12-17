@@ -35,6 +35,9 @@ for f in glob.glob("*.html"):
         bad += [f + " -> relative font" for u in re.findall(r'url\("([^"/][^"]*)"\)', t)]
 print("\n".join(bad)); assert not bad
 PY2
+G=$(mktemp -d); cp support.html "$G/"; ( cd "$G" && python3 -I "$OLDPWD/scripts/make_fallback.py" >/dev/null )
+cmp -s "$G/404.html" 404.html && cmp -s "$G/index.html" index.html || fail "404.html or index.html edited by hand: run scripts/make_fallback.py"
+rm -rf "$G"
 if [ $# -ge 1 ]; then
   H="$1"; T=$(mktemp)
   R=$(curl -sS -o "$T" -w '%{http_code} %{content_type}' "$H/$F")
