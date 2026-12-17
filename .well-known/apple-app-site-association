@@ -2,7 +2,7 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["TEAMID.studio.acw.publicspirit"],
+        "appIDs": ["F9T3D9BMLF.studio.acw.publicspirit"],
         "components": [
           { "/": "/coach/*", "comment": "A coach's page" },
           { "/": "/invite/*", "comment": "An invite to become a coach" }
