@@ -21,8 +21,20 @@ if grep -q TEAMID "$F"; then
   [ -n "$ALLOW" ] || fail "Team ID still a placeholder"
   echo "note: Team ID still a placeholder"
 fi
-grep -Eq "<(link|img|iframe|script)[^>]+(src|href)=[\"']?(https?:)?//" 404.html index.html && fail "outside file loaded" || true
+grep -Eq "<(link|img|iframe|script)[^>]+(src|href)=[\"']?(https?:)?//" *.html && fail "outside file loaded" || true
 grep -q innerHTML 404.html && fail "page writes HTML from the address" || true
+python3 - <<'PY2' || fail "a page links to a file that isn't here"
+import glob, re, os
+bad = []
+for f in glob.glob("*.html"):
+    t = open(f).read()
+    for u in re.findall(r'(?:href|src)="([^"#:]+)"', t) + re.findall(r'url\("([^"]+)"\)', t):
+        if not os.path.exists(u.lstrip("/")): bad.append(f + " -> " + u)
+    if f == "404.html":
+        bad += [f + " -> relative " + u for u in re.findall(r'(?:href|src)="([^"/#:][^":]*)"', t)]
+        bad += [f + " -> relative font" for u in re.findall(r'url\("([^"/][^"]*)"\)', t)]
+print("\n".join(bad)); assert not bad
+PY2
 if [ $# -ge 1 ]; then
   H="$1"; T=$(mktemp)
   R=$(curl -sS -o "$T" -w '%{http_code} %{content_type}' "$H/$F")
