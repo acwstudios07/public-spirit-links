@@ -5,64 +5,296 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-yTFSGZ1cEJu1L3J/mhBYJRu3OpOaUt5XKxyEtn/bUYw='; font-src 'self'; img-src 'self' data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-YnU6RpYzklS9nG9Cs4Q7Iz/cSdptzbIX1sgcimPn5X4=' 'sha256-3lLNNgYXeg4jR+POi5r6Slofcb9rJvmqrMFGv0gkg9Q='; font-src 'self'; img-src 'self' data:; script-src 'sha256-wWjoFS2u1ZKrBA5WgB8dETppa0a3PdPsqMQCHA2KgSk='; base-uri 'none'; form-action 'none'">
 <title>Public Spirit</title>
-<style>@font-face{font-family:"Inter";src:url("/fonts/inter-latin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
-*{box-sizing:border-box}
-body{margin:0;background:#fff;color:#111;font:14px/20px 'Inter',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:#0B1FD1;text-underline-offset:3px}a:hover{color:#111}
-.m{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:16px;letter-spacing:.12em;text-transform:uppercase;color:#6B6B6B;font-weight:400;margin:0}
-.blank,.prose strong.blank,.lede strong.blank,.ans strong.blank{color:#0B1FD1}
-h1 strong.blank{font-weight:500}
-.draft{background:#F2F2F2;color:#111;font-size:12px;line-height:17px;padding:8px 24px}.draft p{margin:0}
-.page{padding:0 24px;max-width:1600px;margin:0 auto}
-.row{display:flex}
-.row>.lab,.top>.logo,.foot>.m:first-child{flex:0 0 33.333%;padding-right:24px}
-.row>.body{flex:1 1 0;min-width:0;max-width:760px}
-.top{align-items:center;padding:12px 0}
-.logo{display:flex;align-items:center;gap:8px;color:#111;text-decoration:none;font-size:14px;font-weight:500;min-height:44px}
-nav,.links{display:flex;gap:24px;flex-wrap:wrap}
-nav a,.links a{color:#6B6B6B;text-decoration:none;display:flex;align-items:center;gap:6px;min-height:44px}
-nav a.on{color:#111}nav a.on::before{content:"";width:5px;height:5px;border-radius:50%;background:#0B1FD1}
-.links a{color:#111}
-section.row{border-top:1px solid #111;padding:16px 0 64px}
-section.row.first{border-top:0;padding:88px 0 96px}
-.lab{display:flex;gap:12px;align-items:baseline}.lab h2{color:#111}
-h1{margin:0 0 20px;font-size:32px;line-height:38px;font-weight:500;letter-spacing:-.015em;max-width:680px}
-.lede{color:#6B6B6B;max-width:520px}.lede p{margin:0 0 8px}.lede strong{color:#111;font-weight:500}
-.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px}
-.qa h3{margin:0 0 4px;font-size:14px;line-height:20px;font-weight:500}
-.ans{color:#6B6B6B}.ans p,.ans ul{margin:0 0 6px}.ans ul{padding-left:18px}
-.prose{color:#6B6B6B;max-width:620px}.prose p,.prose ul,.prose ol{margin:0 0 12px}.prose ul,.prose ol{padding-left:18px}.prose li{margin-bottom:4px}
-.prose strong{color:#111;font-weight:500}
-.prose h3{margin:24px 0 6px;font-size:14px;line-height:20px;font-weight:500;color:#111}.prose h3:first-child{margin-top:0}
-.prose table{border-collapse:collapse;width:100%;margin:0 0 12px;font-size:13px;line-height:18px}
-.prose th,.prose td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid #D9D9D9}.prose th{color:#111;font-weight:500}
-.foot{align-items:center;padding:12px 0 16px;border-top:1px solid #D9D9D9}.foot .links{flex:1}
-@keyframes spin{to{transform:rotate(360deg)}}
-.spin{animation:spin 28s linear infinite;flex:none}
-@media (prefers-reduced-motion:reduce){.spin{animation:none}}
-@media (max-width:700px){
-.page{padding:0 16px}.draft{padding:8px 16px}
-.row{flex-direction:column;align-items:flex-start;gap:16px}
-.row>.lab,.top>.logo,.foot>.m:first-child{flex-basis:auto}
-.top{gap:0;padding:8px 0}nav{gap:16px}
-section.row{padding:16px 0 40px}section.row.first{padding:40px 0 56px}
-h1{font-size:26px;line-height:31px}
-.qa{grid-template-columns:1fr;gap:24px}
-.prose table{display:block;overflow-x:auto}
-.foot{gap:8px}
-}
+<meta name="description" content="A place to learn what you feel, and how you feel, through training. Made by ACW STUDIO.">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;src:url("/fonts/inter-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+:root{color-scheme:light;--blue:#0B1FD1;--line:#EAEAEA;--e:16px;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:#fff;color:#000;font:400 16px/24px Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+a{color:inherit}h1,h2,p{margin:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+svg{display:block;overflow:visible}svg path{fill:#000;stroke:#000;stroke-width:.55;stroke-linejoin:round}
+@media(min-width:700px){:root{--e:28px}}
+
+/* Stage: one screen, sized to itself */
+#s{position:relative;height:100vh;height:100dvh;overflow:hidden;overflow:clip;container-type:size}
+
+/* Home */
+#base{position:absolute;left:var(--e);right:var(--e);bottom:66px}
+#lock{display:flex;justify-content:space-between;align-items:center;font-size:min(19.5cqw,21cqh);will-change:transform}
+#lock h1{font-size:1em;line-height:.93;font-weight:500;letter-spacing:-.055em;margin-left:-.05em}
+#ast{width:1.62em;height:1.62em;flex:none;margin-right:-.1em;cursor:grab;touch-action:none}
+#say{font:400 clamp(14px,1.25cqw,18px)/1.5 var(--mono);letter-spacing:-.01em;margin-top:22px;min-height:84px;will-change:transform}
+#say a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}#say a:hover{color:var(--blue)}
+#say.typing a{text-decoration:none}#say.typing a i{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+#say i{font-style:normal}#say i.off{visibility:hidden}
+@container(max-height:480px){#base{bottom:52px}#say{min-height:0;margin-top:10px}}
+
+/* About: one long read, set large, each paragraph starting a quarter of the way in */
+#about{position:absolute;inset:0 0 46px;overflow-y:auto;padding:clamp(84px,13cqh,120px) var(--e) 40px;font:400 clamp(18px,2.45cqw,46px)/1.27 var(--mono);letter-spacing:-.01em}
+#about p{text-indent:25%;-webkit-hyphens:auto;hyphens:auto;margin-bottom:1.27em;max-width:1720px}#about p:last-child{margin:0}
+#about a,#contact a{text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:2px;text-underline-offset:5px}
+#about a:hover,#contact a:hover{color:var(--blue)}
+@container(min-width:700px){#about p{text-align:justify}}
+
+/* Contact: the asterisk turning over a centered note */
+#contact{position:absolute;inset:0 0 46px;display:flex;overflow-y:auto;padding:24px var(--e);text-align:center;font:400 clamp(18px,2.1cqw,40px)/1.25 var(--mono);letter-spacing:-.01em}
+#contact>div{margin:auto}
+#ca{width:4.6em;height:4.6em;margin:0 auto 1.3em;cursor:grab;touch-action:none}
+#ast:active,#ca:active{cursor:grabbing}
+#contact p+p{margin-top:1.25em}#contact span{display:block}
+
+/* Footer */
+#foot{position:absolute;z-index:3;left:var(--e);right:var(--e);bottom:0;height:46px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);background:#fff;font-size:12px;font-weight:500;white-space:nowrap}
+#foot div{display:flex;gap:4px}#foot a{text-decoration:none;padding:12px 5px;margin-right:-5px}#foot a:hover{color:var(--blue)}
+@container(max-width:699px){#foot .w{display:none}}
+
+/* Menu: discs roll in on their edges, so the words turn with them */
+#pt{position:absolute;z-index:7;top:calc(var(--e) - 6px);right:calc(var(--e) - 9px);width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+#pt svg{width:26px;height:26px}
+#veil{position:absolute;inset:0;z-index:4}
+#discs{position:absolute;z-index:5;left:var(--e);right:var(--e);bottom:var(--e);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#discs a{aspect-ratio:1;border-radius:50%;background:rgba(226,226,226,.93);display:grid;place-items:center;font:400 15px/20px var(--mono);text-decoration:none;transform:rotate(-30deg);will-change:transform}
+#discs a:hover{background:#D6D6D6}#discs a:active{background:var(--blue);color:#fff}
+@container(min-width:700px) or (max-height:480px){#discs{grid-template-columns:repeat(4,1fr)}}
+@container(min-width:700px){#discs a{font-size:clamp(15px,1.4cqw,20px)}}
 </style>
+<noscript><style>#pt,#discs,#veil{display:none!important}#about,#contact,#foot,#base{position:static}#foot{margin:0 var(--e)}#s{height:auto;container-type:inline-size}#base{padding:15vh var(--e) 0}</style></noscript>
 </head>
 <body>
-<div class="page">
-<header class="row top"><a class="logo" href="/support.html"><svg class="spin" aria-hidden="true" width="18" height="18" viewBox="0 0 22 22"><g stroke="#111" stroke-width="1.6" stroke-linecap="round"><line x1="11" y1="2" x2="11" y2="20"/><line x1="3.2" y1="6.5" x2="18.8" y2="15.5"/><line x1="3.2" y1="15.5" x2="18.8" y2="6.5"/></g></svg>Public Spirit</a><nav aria-label="Pages"><a href="/support.html" class="m">Support</a><a href="/privacy.html" class="m">Privacy</a><a href="/terms.html" class="m">Terms</a><a href="/refunds.html" class="m">Refunds</a></nav></header>
-<main>
-<section class="row first"><div class="lab"><span class="m">Public Spirit</span></div><div class="body"><h1>Public Spirit is coming soon to the App Store.</h1><div class="lede"><p>Questions? See <a href="/support.html">Support</a>.</p></div></div></section>
+<main id="s">
+  <section id="base" aria-label="Home">
+    <div id="lock"><h1>Public<br>Spirit</h1><svg id="ast" viewBox="0 0 22 22" aria-hidden="true"><path d="M10.84 11.00L9.92 2.00L12.08 2.00L11.16 11.00ZM10.92 11.14L2.67 7.44L3.75 5.56L11.08 10.86ZM11.08 11.14L3.75 16.44L2.67 14.56L10.92 10.86ZM11.16 11.00L12.08 20.00L9.92 20.00L10.84 11.00ZM11.08 10.86L19.33 14.56L18.25 16.44L10.92 11.14ZM10.92 10.86L18.25 5.56L19.33 7.44L11.08 11.14Z"/></svg></div>
+    <p id="say">A place to learn what you feel,<br>and how you feel, through training.<br>Made by <a href="https://acw.studio">ACW STUDIO</a> →</p>
+  </section>
+  <section id="about" tabindex="0" aria-labelledby="about-h">
+    <h2 class="sr" id="about-h">About</h2>
+    <p>Public Spirit is a place to learn what you feel, and how you feel, through training. Coaches write four-week programs, record voice Tracks and share what they know. You train, check in and reflect. It is a learning tool first, and a training tool second.</p>
+    <p>An asterisk says there is more to this. A small mark beside a word, asking you to look again. We use it the same way: the workout is the word, and how it felt is the note beside it.</p>
+    <p><a href="https://acw.studio">ACW STUDIO</a> is the multidisciplinary design studio behind Public Spirit, based in Los Angeles, California. We design for movement, art and culture. Each project is made with intention, and made to last.</p>
+  </section>
+  <section id="contact" aria-labelledby="contact-h">
+    <div>
+      <h2 class="sr" id="contact-h">Contact</h2>
+      <svg id="ca" viewBox="0 0 22 22" aria-hidden="true"><path d="M10.84 11.00L9.92 2.00L12.08 2.00L11.16 11.00ZM10.92 11.14L2.67 7.44L3.75 5.56L11.08 10.86ZM11.08 11.14L3.75 16.44L2.67 14.56L10.92 10.86ZM11.16 11.00L12.08 20.00L9.92 20.00L10.84 11.00ZM11.08 10.86L19.33 14.56L18.25 16.44L10.92 11.14ZM10.92 10.86L18.25 5.56L19.33 7.44L11.08 11.14Z"/></svg>
+      <p><span>Public Spirit</span><span>by ACW STUDIO,</span><span>Los Angeles, California</span></p>
+      <p><a href="mailto:info@acw.studio">info@acw.studio</a></p>
+      <p><span>We reply within</span><span>24 to 48 hours.</span></p>
+    </div>
+  </section>
+  <footer id="foot"><span>© 2026 ACW STUDIOS LLC</span><span class="w">Made for movement, art and culture</span><div><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/refunds.html">Refunds</a><noscript><a href="/support.html">Support</a></noscript></div></footer>
+  <div id="veil" hidden></div>
+  <button id="pt" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="discs"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M10.84 11.00L9.92 2.00L12.08 2.00L11.16 11.00ZM10.92 11.14L2.67 7.44L3.75 5.56L11.08 10.86ZM11.08 11.14L3.75 16.44L2.67 14.56L10.92 10.86ZM11.16 11.00L12.08 20.00L9.92 20.00L10.84 11.00ZM11.08 10.86L19.33 14.56L18.25 16.44L10.92 11.14ZM10.92 10.86L18.25 5.56L19.33 7.44L11.08 11.14Z"/></svg></button>
+  <nav id="discs" aria-label="Menu"><a href="#home">Home</a><a href="#about">About</a><a href="#contact">Contact</a><a href="/support.html">Support</a></nav>
 </main>
-<footer class="row foot"><span class="m">© 2027 ACW STUDIOS LLC</span><span class="links"><a href="/support.html" class="m">Support</a><a href="/privacy.html" class="m">Privacy</a><a href="/terms.html" class="m">Terms</a><a href="/refunds.html" class="m">Refunds</a></span><span class="m">acw.studio</span></footer>
-</div>
+<script>
+(function () {
+  "use strict";
+  var $ = function (i) { return document.getElementById(i); };
+  var s = $("s"), ast = $("ast"), ca = $("ca"), pt = $("pt"), dot = pt.firstElementChild, lock = $("lock"), discs = $("discs"), say = $("say"), foot = $("foot");
+  var PAGES = { home: "base", about: "about", contact: "contact" }, TITLES = { home: "Public Spirit", about: "About · Public Spirit", contact: "Contact · Public Spirit" };
+  var SAY = say.innerHTML;                       /* our own fixed text, never anything from the address */
+  var motion = matchMedia("(prefers-reduced-motion: reduce)"), calm = motion.matches;
+  var page = "", run = 0, open = false;
+  var io = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }, out = function (t) { return 1 - Math.pow(1 - t, 3); };
 
+  /* The asterisk is six cut arms in space. turn: around its upright axis. drift: slow spin in its own plane.
+     A thin rounded outline softens every corner and leaves one line when it is seen from the side.
+     x: 0 is the asterisk, 1 is the cross that closes the menu. */
+  var CUT = [[0, .16], [9, 1.08], [9, -1.08], [0, -.16]], D = Math.PI / 180, seen = new Map();
+  var A = { turn: 0, drift: 0, x: 0 }, P = { turn: 0, drift: 0, x: 0 };
+  function draw(svg, m) {
+    var key = m.turn + "|" + m.drift + "|" + m.x;
+    if (seen.get(svg) === key) return;
+    seen.set(svg, key);
+    var cs = Math.cos(m.turn * D), sn = Math.sin(m.turn * D), x = m.x, o = "";
+    for (var k = 0; k < 6; k++) {
+      var up = k % 3 === 0, len = up ? 1 - x : 1;
+      if (len < .03) continue;
+      var a = (90 + k * 60 + (up ? 0 : x * 15 * (k === 1 || k === 4 ? -1 : 1)) + m.drift) * D, c = Math.cos(a), n = Math.sin(a);
+      o += "M" + CUT.map(function (q) {
+        var w = Math.sign(q[1]) * (Math.abs(q[1]) * (1 - x) + .62 * x), X = c * q[0] * len - n * w, Y = n * q[0] * len + c * w, f = 1 / (1 + X * sn * .018);
+        return (11 + X * cs * f).toFixed(2) + " " + (11 - Y * f).toFixed(2);
+      }).join("L") + "Z";
+    }
+    var l = svg.firstElementChild;
+    l.setAttribute("d", o);
+    l.style.strokeWidth = (.55 + (1 - Math.abs(cs)) * .35).toFixed(2);
+  }
+
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, calm ? 0 : ms); }); };
+  function tween(stop, ms, f, e) {
+    return new Promise(function (ok) {
+      var t0 = performance.now();
+      (function go(t) {
+        if (stop()) return;
+        var k = Math.min(1, Math.max(0, (t - t0) / ms));
+        f((e || io)(k));
+        if (k < 1) requestAnimationFrame(go); else ok();
+      })(t0);
+    });
+  }
+  function fade(el, ms, delay, y) {
+    return el.animate([{ opacity: 0, transform: "translateY(" + (y || 0) + "px)" }, { opacity: 1, transform: "none" }], { duration: calm ? 1 : ms, delay: calm ? 0 : delay, easing: "cubic-bezier(.2,.75,.2,1)", fill: "both" });
+  }
+
+  var last = performance.now(), drifting = false, held = null, turnId = 0, idleAt = Infinity;
+  function spin(by, ms, e) {
+    var id = ++turnId, a = A.turn;
+    return tween(function () { return id !== turnId; }, calm ? 1 : ms, function (k) { A.turn = a + by * k; }, e);
+  }
+  requestAnimationFrame(function loop(t) {
+    var dt = Math.min(50, t - last);
+    last = t;
+    if (drifting && !calm) {
+      A.drift += dt * 360 / 28000;
+      if (!open) P.drift += dt * 360 / 28000;
+      if (t > idleAt && held === null && !open) { idleAt = t + 8500; spin(360, 3000); }
+    }
+    if (page === "home") draw(ast, A); else if (page === "contact") draw(ca, A);
+    draw(dot, P);
+    requestAnimationFrame(loop);
+  });
+
+  /* Turn it by hand */
+  function drop() {
+    if (held === null) return;
+    held = null;
+    idleAt = performance.now() + 7000;
+    spin(Math.round(A.turn / 360) * 360 - A.turn, 1100, out);
+  }
+  [ast, ca].forEach(function (e) {
+    e.addEventListener("pointerdown", function (v) { if (!drifting) return; held = v.clientX; turnId++; e.setPointerCapture(v.pointerId); });
+    e.addEventListener("pointermove", function (v) { if (held === null) return; A.turn += (v.clientX - held) * .9; held = v.clientX; });
+    e.addEventListener("pointerup", drop);
+    e.addEventListener("pointercancel", drop);
+  });
+
+  /* The full text keeps its place while it appears, so nothing moves */
+  async function type(my) {
+    say.innerHTML = SAY;
+    if (calm) return;
+    var w = document.createTreeWalker(say, NodeFilter.SHOW_TEXT), nodes = [], ch = [];
+    while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(function (x) {
+      var f = document.createDocumentFragment();
+      Array.from(x.data).forEach(function (c) { var i = document.createElement("i"); i.className = "off"; i.textContent = c; f.append(i); ch.push(i); });
+      x.replaceWith(f);
+    });
+    say.className = "typing";
+    say.style.visibility = "visible";
+    for (var i of ch) {
+      if (my !== run) return;
+      i.className = "";
+      await wait(i.textContent === "," ? 170 : 27);
+    }
+    if (my !== run) return;
+    say.innerHTML = SAY;
+    say.className = "";
+  }
+
+  /* Menu */
+  function roll(show, now) {
+    var W = s.clientWidth, all = Array.from(discs.children), cols = Math.max(1, Math.round(discs.clientWidth / (all[0].offsetWidth + 10)));
+    all.forEach(function (d, i) {
+      var w = d.offsetWidth, x = d.offsetLeft + discs.offsetLeft, far = show ? -(x + w + 20) : W - x + 20;
+      var off = "translateX(" + far + "px) rotate(" + (-30 + far / (Math.PI * w) * 360) + "deg)", on = "translateX(0px) rotate(-30deg)";
+      var lag = (cols - 1 - i % cols) * 90 + (show ? Math.floor(i / cols) * 60 : 0);
+      d.getAnimations().forEach(function (a) { a.cancel(); });
+      d.animate({ transform: show ? [off, on] : [on, off] }, { duration: calm || now ? 1 : show ? 950 : 620, delay: calm || now ? 0 : lag, easing: show ? "cubic-bezier(.16,.8,.24,1)" : "cubic-bezier(.6,0,.9,.5)", fill: "both" });
+    });
+  }
+  var mId = 0;
+  function menu(to, focus) {
+    if (to === open) return;
+    open = to;
+    discs.inert = !to;
+    $("veil").hidden = !to;
+    pt.setAttribute("aria-expanded", to);
+    pt.setAttribute("aria-label", to ? "Close menu" : "Open menu");
+    roll(to);
+    var id = ++mId, x = P.x, r = P.drift, home = to ? Math.round(r / 180) * 180 : r;
+    tween(function () { return id !== mId; }, calm ? 1 : 480, function (k) { P.x = x + ((to ? 1 : 0) - x) * k; if (to) P.drift = r + (home - r) * k; });
+    idleAt = performance.now() + 7000;
+    if (focus) (to ? discs.firstElementChild : pt).focus({ preventScroll: true });
+  }
+  pt.addEventListener("click", function (e) { menu(!open, e.detail === 0); });
+  $("veil").addEventListener("click", function () { menu(false); });
+  addEventListener("keydown", function (e) { if (e.key === "Escape" && open) menu(false, true); });
+
+  /* Pages live at #home, #about and #contact, so the back button and shared links work */
+  function wanted() { var h = location.hash.slice(1); return Object.prototype.hasOwnProperty.call(PAGES, h) ? h : "home"; }
+  async function go(v) {
+    if (v === page) return menu(false);
+    var my = ++run;
+    menu(false);
+    if (page) $(PAGES[page]).animate({ opacity: [1, 0] }, { duration: calm ? 1 : 380, fill: "forwards" });
+    await wait(620);
+    if (my === run) show(v, true);
+  }
+  discs.addEventListener("click", function (e) {
+    var a = e.target.closest("a");
+    if (!a) return;
+    if (a.hash.slice(1) === page) { e.preventDefault(); menu(false, e.detail === 0); }
+    else if (!a.hash) menu(false);
+  });
+  addEventListener("hashchange", function () { go(wanted()); });
+
+  /* stay: moving between pages. still: already seen this visit, so skip the opening and settle at once. */
+  async function show(v, stay, still) {
+    var my = ++run, dead = function () { return my !== run; };
+    page = v;
+    document.title = TITLES[v];
+    turnId++; drifting = false; idleAt = Infinity; held = null;
+    [s].concat(Array.from(s.querySelectorAll("section, section *, #foot, #pt"))).forEach(function (e) { e.getAnimations().forEach(function (a) { a.cancel(); }); });
+    for (var k in PAGES) $(PAGES[k]).hidden = k !== v;
+    Array.from(discs.children).forEach(function (a) { if (a.hash.slice(1) === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    say.innerHTML = SAY; say.className = ""; say.style.visibility = "visible";
+    A.turn = -90; A.drift = 0;
+    if (!stay) { fade(pt, 700, still ? 0 : 450); fade(foot, 700, still ? 0 : 600); }
+    if (v !== "home" || still) {
+      if (v === "about") { $("about").scrollTop = 0; Array.from($("about").querySelectorAll("p")).forEach(function (e, i) { fade(e, 900, 120 + i * 260, 14); }); }
+      if (v === "contact") $("contact").querySelectorAll("span, a").forEach(function (e, i) { fade(e, 700, 420 + i * 120, 14); });
+      if (v === "home") { fade(lock.firstElementChild, 500, 0); fade(say, 700, 150); }
+      await wait(150); if (dead()) return;
+      await spin(450, 2400); if (dead()) return;
+      drifting = true; idleAt = performance.now() + 5000;
+      return;
+    }
+    say.style.visibility = calm ? "visible" : "hidden";
+    var rest = lock.offsetTop + $("base").offsetTop, up = s.clientHeight * .32 - lock.offsetHeight / 2 - rest;
+    lock.animate([{ transform: "translateY(" + Math.min(0, up) + "px)" }, { transform: "none" }], { duration: calm ? 1 : 1400, delay: calm ? 0 : 120, easing: "cubic-bezier(.65,0,.35,1)", fill: "backwards" });
+    await wait(120); if (dead()) return;
+    spin(450, 2700);
+    await wait(700); if (dead()) return;
+    await Promise.all([type(my), wait(2100)]); if (dead()) return;
+    drifting = true; idleAt = performance.now() + 4500;
+  }
+
+  var w0 = innerWidth;
+  addEventListener("resize", function () { if (innerWidth !== w0) { w0 = innerWidth; if (!open) roll(false, true); } });
+  motion.addEventListener("change", function () { calm = motion.matches; });
+
+  for (var k in PAGES) $(PAGES[k]).hidden = true;
+  discs.inert = true;
+  roll(false, true);
+  var again = false;
+  try {
+    var nav = performance.getEntriesByType("navigation")[0];
+    again = sessionStorage.getItem("ps-seen") === "1" && !(nav && nav.type === "reload");
+    sessionStorage.setItem("ps-seen", "1");
+  } catch (e) {}
+  var fonts = document.fonts && document.fonts.load ? Promise.all(["500 40px Inter", '16px "IBM Plex Mono"'].map(function (f) { return document.fonts.load(f); })).catch(function () {}) : Promise.resolve();
+  Promise.race([fonts, new Promise(function (r) { setTimeout(r, 1200); })]).then(function () { show(wanted(), false, again); });
+})();
+</script>
 </body>
 </html>
