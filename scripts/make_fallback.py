@@ -1,17 +1,11 @@
-"""Rebuilds 404.html from its own style, header and footer, so its text and script are edited here.
-GitHub Pages shows 404.html for every /coach/... and /invite/... address, so its links and font use paths from the root.
+"""Builds 404.html, the page GitHub Pages shows for every /coach/... and /invite/... address (and any wrong one).
+It opens like the app: the name, the asterisk, one line, one button. Look: page.css and page.js. Words and link rules: here.
 It never touches index.html: that is the homepage, written by hand (see scripts/seal_home.py).
 Run: python3 -I scripts/make_fallback.py   (from the repo root)"""
 import base64, hashlib, re
-src = open("404.html").read()
-css = re.search(r"<style>(.*?)</style>", src, re.S).group(1).replace('url("fonts/', 'url("/fonts/')
-header = re.search(r'<header class="row top">.*?</header>', src, re.S).group(0)
-footer = re.search(r'<footer class="row foot">.*?</footer>', src, re.S).group(0)
-def rooted(h):
-    h = re.sub(r'href="(support|privacy|terms|refunds)\.html"', r'href="/\1.html"', h)
-    return h.replace(' class="m on" aria-current="page"', ' class="m"')
-header, footer = rooted(header), rooted(footer)
-def sha(s): return base64.b64encode(hashlib.sha256(s.encode()).digest()).decode()
+home = open("index.html").read()
+AST = re.search(r'<svg id="ast".*?</svg>', home).group(0)
+BUTTON = re.search(r'<button id="pt".*?</button>', home).group(0).replace("<button ", "<button hidden ", 1)
 JS = """
 // Shows nothing from the link. It only turns /coach/<slug> or /invite/<token> into the app's own
 // link, with the app's rules.
@@ -23,33 +17,33 @@ JS = """
   else { document.getElementById("what").textContent = "This page doesn't exist."; document.getElementById("app").hidden = true; }
 })();
 """
-def page(title, label, h1, lede, js=""):
-    csp = "default-src 'none'; style-src 'sha256-%s'; font-src 'self'; img-src 'self' data:" % sha(css)
-    if js: csp += "; script-src 'sha256-%s'" % sha(js)
-    return f'''<!doctype html>
+CSP = "default-src 'none'; style-src 'self'; script-src 'self' 'sha256-%s'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'" % base64.b64encode(hashlib.sha256(JS.encode()).digest()).decode()
+open("404.html", "w").write(f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="{csp}">
-<title>{title}</title>
-<style>{css}</style>
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<title>Public Spirit</title>
+<link rel="stylesheet" href="/page.css">
 </head>
-<body>
-<div class="page">
-{header}
+<body class="entry">
 <main>
-<section class="row first"><div class="lab"><span class="m">{label}</span></div><div class="body">{h1}<div class="lede">{lede}</div></div></section>
-</main>
-{footer}
+<div class="lock"><p class="big">Public<br>Spirit</p>{AST}</div>
+<div class="say">
+<h1 id="what">This link opens in the Public Spirit app on iPhone.</h1>
+<div id="app"><p>Have the app? <a id="open" class="pill" href="publicspirit://">Open it in the app</a></p><p>Public Spirit is coming soon to the App Store.</p></div>
 </div>
-{"<script>"+js+"</script>" if js else ""}
+</main>
+<footer id="foot"><span>© 2026 ACW STUDIOS LLC</span><span class="w">Made for movement, art and culture</span><div><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/refunds.html">Refunds</a><noscript><a href="/">Home</a><a href="/support.html">Support</a></noscript></div></footer>
+<div id="veil" hidden></div>
+{BUTTON}
+<nav id="discs" aria-label="Menu"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#contact">Contact</a><a href="/support.html">Support</a></nav>
+<script>{JS}</script>
+<script src="/page.js"></script>
 </body>
 </html>
-'''
-open("404.html", "w").write(page("Public Spirit", "Link",
-    '<h1 id="what">This link opens in the Public Spirit app on iPhone.</h1>',
-    '<div id="app"><p>Have the app? <a id="open" href="publicspirit://">Open it in the app</a>.</p><p>Public Spirit is coming soon to the App Store.</p></div>', JS))
+''')
 print("built 404.html")

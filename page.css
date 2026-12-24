@@ -41,3 +41,14 @@ th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:
 #discs a{aspect-ratio:1;border-radius:50%;background:rgba(226,226,226,.95);display:grid;place-items:center;font:400 15px/20px var(--mono);text-decoration:none;color:#000;transform:rotate(-30deg);will-change:transform}
 #discs a:hover{background:#D6D6D6}#discs a:active{background:var(--blue);color:#fff}
 @media(min-width:700px),(orientation:landscape){#discs{grid-template-columns:repeat(4,1fr)}}@media(min-width:700px){#discs a{font-size:clamp(15px,1.4vw,20px)}}
+
+/* The link page (404.html, for /invite/... and /coach/...): the same moment as the app's entry */
+.entry{display:grid;grid-template-rows:1fr auto;min-height:100vh;min-height:100dvh}
+.entry main{display:flex;flex-direction:column;justify-content:flex-end;padding-top:76px;padding-bottom:26px}
+.entry .lock{font-size:min(19.5vw,21vh)}.entry #ast{width:1.62em;height:1.62em;margin-right:-.1em}
+.entry .say{margin-top:22px}.entry .say,.entry .say h1{font:400 clamp(14px,1.25vw,18px)/1.5 var(--mono);letter-spacing:-.01em}
+.entry h1{min-height:3em;max-width:34em}.entry i{font-style:normal}.entry i.off{visibility:hidden}
+.entry #app{margin-top:10px}.entry #app p+p{margin-top:12px;color:#666;font-size:12px;line-height:18px}
+.entry .pill{display:grid;place-items:center;height:50px;margin-top:12px;border-radius:25px;background:#000;color:#fff;font:500 16px/24px Inter,sans-serif;text-decoration:none;max-width:420px}
+.entry .pill:hover{color:#fff;background:#222}.entry .pill:active{background:var(--blue)}
+@media(max-height:480px){.entry h1{min-height:0}.entry .say{margin-top:10px}}

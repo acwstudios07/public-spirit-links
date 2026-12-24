@@ -79,7 +79,28 @@
   discs.inert = true;
   pt.hidden = false;
   tween(function () { return false; }, calm ? 1 : 2400, function (k) { A.turn = -90 + 450 * k; }).then(function () { drifting = true; });
-  [document.querySelector(".big"), document.querySelector(".under")].forEach(function (e, i) {
-    e.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: calm ? 1 : 800, delay: calm ? 0 : 80 + i * 180, easing: "cubic-bezier(.2,.75,.2,1)", fill: "backwards" });
+  function show(e, ms, delay) {
+    e.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: calm ? 1 : ms, delay: calm ? 0 : delay, easing: "cubic-bezier(.2,.75,.2,1)", fill: "backwards" });
+  }
+  if (!document.body.classList.contains("entry")) {
+    show(document.querySelector(".big"), 800, 80);
+    show(document.querySelector(".under"), 800, 260);
+    return;
+  }
+
+  /* The link page opens like the app: the name comes down, the line types itself. The button is there almost at once. */
+  if (calm) return;
+  var lock = document.querySelector(".lock"), what = $("what"), text = what.textContent;
+  var up = Math.min(0, innerHeight * .32 - lock.offsetHeight / 2 - lock.offsetTop);
+  lock.animate([{ transform: "translateY(" + up + "px)" }, { transform: "none" }], { duration: 1400, easing: "cubic-bezier(.65,0,.35,1)", fill: "backwards" });
+  if (!$("app").hidden) show($("app"), 600, 350);
+  what.setAttribute("aria-label", text);
+  what.textContent = "";
+  Array.from(text).forEach(function (c, n) {
+    var i = document.createElement("i");
+    i.className = "off"; i.textContent = c;
+    what.append(i);
+    setTimeout(function () { i.className = ""; }, 700 + n * 27);
   });
+  setTimeout(function () { what.textContent = text; what.removeAttribute("aria-label"); }, 750 + text.length * 27);
 })();
