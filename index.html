@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-YnU6RpYzklS9nG9Cs4Q7Iz/cSdptzbIX1sgcimPn5X4=' 'sha256-3lLNNgYXeg4jR+POi5r6Slofcb9rJvmqrMFGv0gkg9Q='; font-src 'self'; img-src 'self' data:; script-src 'sha256-wWjoFS2u1ZKrBA5WgB8dETppa0a3PdPsqMQCHA2KgSk='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-FGQHx2yjnWfH8ruFaHqt6qvSHCzDFneipghkcYspQ6I=' 'sha256-3lLNNgYXeg4jR+POi5r6Slofcb9rJvmqrMFGv0gkg9Q='; font-src 'self'; img-src 'self' data:; script-src 'sha256-9ev8r+RWakUQkxrnO2bgk7CEpXLi5tcDhblOG9HznGs='; base-uri 'none'; form-action 'none'">
 <title>Public Spirit</title>
 <meta name="description" content="A place to learn what you feel, and how you feel, through training. Made by ACW STUDIO.">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,6 +20,7 @@ body{background:#fff;color:#000;font:400 16px/24px Inter,-apple-system,system-ui
 a{color:inherit}h1,h2,p{margin:0}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 [hidden]{display:none!important}
+section:focus{outline:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 svg{display:block;overflow:visible}svg path{fill:#000;stroke:#000;stroke-width:.55;stroke-linejoin:round}
 @media(min-width:700px){:root{--e:28px}}
@@ -56,12 +57,13 @@ svg{display:block;overflow:visible}svg path{fill:#000;stroke:#000;stroke-width:.
 #foot{position:absolute;z-index:3;left:var(--e);right:var(--e);bottom:0;height:46px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);background:#fff;font-size:12px;font-weight:500;white-space:nowrap}
 #foot div{display:flex;gap:4px}#foot a{text-decoration:none;padding:12px 5px;margin-right:-5px}#foot a:hover{color:var(--blue)}
 @container(max-width:699px){#foot .w{display:none}}
+@container(max-width:350px){#foot{font-size:11px;gap:4px}}
 
 /* Menu: discs roll in on their edges, so the words turn with them */
 #pt{position:absolute;z-index:7;top:calc(var(--e) - 6px);right:calc(var(--e) - 9px);width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
 #pt svg{width:26px;height:26px}
 #veil{position:absolute;inset:0;z-index:4}
-#discs{position:absolute;z-index:5;left:var(--e);right:var(--e);bottom:var(--e);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#discs{visibility:hidden;position:absolute;z-index:5;left:var(--e);right:var(--e);bottom:var(--e);display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #discs a{aspect-ratio:1;border-radius:50%;background:rgba(226,226,226,.93);display:grid;place-items:center;font:400 15px/20px var(--mono);text-decoration:none;transform:rotate(-30deg);will-change:transform}
 #discs a:hover{background:#D6D6D6}#discs a:active{background:var(--blue);color:#fff}
 @container(min-width:700px) or (max-height:480px){#discs{grid-template-columns:repeat(4,1fr)}}
@@ -71,7 +73,7 @@ svg{display:block;overflow:visible}svg path{fill:#000;stroke:#000;stroke-width:.
 </head>
 <body>
 <main id="s">
-  <section id="base" aria-label="Home">
+  <section id="base" tabindex="-1" aria-label="Home">
     <div id="lock"><h1>Public<br>Spirit</h1><svg id="ast" viewBox="0 0 22 22" aria-hidden="true"><path d="M10.84 11.00L9.92 2.00L12.08 2.00L11.16 11.00ZM10.92 11.14L2.67 7.44L3.75 5.56L11.08 10.86ZM11.08 11.14L3.75 16.44L2.67 14.56L10.92 10.86ZM11.16 11.00L12.08 20.00L9.92 20.00L10.84 11.00ZM11.08 10.86L19.33 14.56L18.25 16.44L10.92 11.14ZM10.92 10.86L18.25 5.56L19.33 7.44L11.08 11.14Z"/></svg></div>
     <p id="say">A place to learn what you feel,<br>and how you feel, through training.<br>Made by <a href="https://acw.studio">ACW STUDIO</a> →</p>
   </section>
@@ -81,7 +83,7 @@ svg{display:block;overflow:visible}svg path{fill:#000;stroke:#000;stroke-width:.
     <p>An asterisk says there is more to this. A small mark beside a word, asking you to look again. We use it the same way: the workout is the word, and how it felt is the note beside it.</p>
     <p><a href="https://acw.studio">ACW STUDIO</a> is the multidisciplinary design studio behind Public Spirit, based in Los Angeles, California. We design for movement, art and culture. Each project is made with intention, and made to last.</p>
   </section>
-  <section id="contact" aria-labelledby="contact-h">
+  <section id="contact" tabindex="-1" aria-labelledby="contact-h">
     <div>
       <h2 class="sr" id="contact-h">Contact</h2>
       <svg id="ca" viewBox="0 0 22 22" aria-hidden="true"><path d="M10.84 11.00L9.92 2.00L12.08 2.00L11.16 11.00ZM10.92 11.14L2.67 7.44L3.75 5.56L11.08 10.86ZM11.08 11.14L3.75 16.44L2.67 14.56L10.92 10.86ZM11.16 11.00L12.08 20.00L9.92 20.00L10.84 11.00ZM11.08 10.86L19.33 14.56L18.25 16.44L10.92 11.14ZM10.92 10.86L18.25 5.56L19.33 7.44L11.08 11.14Z"/></svg>
@@ -202,14 +204,15 @@ svg{display:block;overflow:visible}svg path{fill:#000;stroke:#000;stroke-width:.
   }
 
   /* Menu */
-  function roll(show, now) {
+  function roll(show) {
+    discs.style.visibility = "visible";
     var W = s.clientWidth, all = Array.from(discs.children), cols = Math.max(1, Math.round(discs.clientWidth / (all[0].offsetWidth + 10)));
     all.forEach(function (d, i) {
       var w = d.offsetWidth, x = d.offsetLeft + discs.offsetLeft, far = show ? -(x + w + 20) : W - x + 20;
       var off = "translateX(" + far + "px) rotate(" + (-30 + far / (Math.PI * w) * 360) + "deg)", on = "translateX(0px) rotate(-30deg)";
       var lag = (cols - 1 - i % cols) * 90 + (show ? Math.floor(i / cols) * 60 : 0);
       d.getAnimations().forEach(function (a) { a.cancel(); });
-      d.animate({ transform: show ? [off, on] : [on, off] }, { duration: calm || now ? 1 : show ? 950 : 620, delay: calm || now ? 0 : lag, easing: show ? "cubic-bezier(.16,.8,.24,1)" : "cubic-bezier(.6,0,.9,.5)", fill: "both" });
+      d.animate({ transform: show ? [off, on] : [on, off] }, { duration: calm ? 1 : show ? 950 : 620, delay: calm ? 0 : lag, easing: show ? "cubic-bezier(.16,.8,.24,1)" : "cubic-bezier(.6,0,.9,.5)", fill: "both" });
     });
   }
   var mId = 0;
@@ -232,13 +235,21 @@ svg{display:block;overflow:visible}svg path{fill:#000;stroke:#000;stroke-width:.
 
   /* Pages live at #home, #about and #contact, so the back button and shared links work */
   function wanted() { var h = location.hash.slice(1); return Object.prototype.hasOwnProperty.call(PAGES, h) ? h : "home"; }
+  var leaving = false;
   async function go(v) {
-    if (v === page) return menu(false);
+    if (v === page) {
+      menu(false);
+      if (leaving) show(v, true, true);          /* Back was pressed before the move finished: stay here */
+      return;
+    }
     var my = ++run;
+    leaving = true;
     menu(false);
     if (page) $(PAGES[page]).animate({ opacity: [1, 0] }, { duration: calm ? 1 : 380, fill: "forwards" });
     await wait(620);
-    if (my === run) show(v, true);
+    if (my !== run) return;
+    show(v, true);
+    $(PAGES[v]).focus({ preventScroll: true });
   }
   discs.addEventListener("click", function (e) {
     var a = e.target.closest("a");
@@ -252,6 +263,8 @@ svg{display:block;overflow:visible}svg path{fill:#000;stroke:#000;stroke-width:.
   async function show(v, stay, still) {
     var my = ++run, dead = function () { return my !== run; };
     page = v;
+    leaving = false;
+    pt.style.opacity = foot.style.opacity = "";
     document.title = TITLES[v];
     turnId++; drifting = false; idleAt = Infinity; held = null;
     [s].concat(Array.from(s.querySelectorAll("section, section *, #foot, #pt"))).forEach(function (e) { e.getAnimations().forEach(function (a) { a.cancel(); }); });
@@ -279,13 +292,13 @@ svg{display:block;overflow:visible}svg path{fill:#000;stroke:#000;stroke-width:.
     drifting = true; idleAt = performance.now() + 4500;
   }
 
-  var w0 = innerWidth;
-  addEventListener("resize", function () { if (innerWidth !== w0) { w0 = innerWidth; if (!open) roll(false, true); } });
+  /* Closed discs wait off screen at positions measured for the old size, so hide them until the menu opens again */
+  addEventListener("resize", function () { if (!open) discs.style.visibility = "hidden"; });
   motion.addEventListener("change", function () { calm = motion.matches; });
 
   for (var k in PAGES) $(PAGES[k]).hidden = true;
   discs.inert = true;
-  roll(false, true);
+  pt.style.opacity = foot.style.opacity = 0;          /* both fade in with the opening */
   var again = false;
   try {
     var nav = performance.getEntriesByType("navigation")[0];
