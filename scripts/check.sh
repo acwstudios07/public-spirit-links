@@ -29,14 +29,16 @@ bad = []
 for f in glob.glob("*.html"):
     t = open(f).read()
     for u in re.findall(r'(?:href|src)="([^"#:]+)"', t) + re.findall(r'url\("([^"]+)"\)', t):
-        if not os.path.exists(u.lstrip("/")): bad.append(f + " -> " + u)
+        if u != "/" and not os.path.exists(u.lstrip("/")): bad.append(f + " -> " + u)
     if f == "404.html":
         bad += [f + " -> relative " + u for u in re.findall(r'(?:href|src)="([^"/#:][^":]*)"', t)]
         bad += [f + " -> relative font" for u in re.findall(r'url\("([^"/][^"]*)"\)', t)]
 print("\n".join(bad)); assert not bad
 PY2
 G=$(mktemp -d); cp support.html "$G/"; ( cd "$G" && python3 -I "$OLDPWD/scripts/make_fallback.py" >/dev/null )
-cmp -s "$G/404.html" 404.html && cmp -s "$G/index.html" index.html || fail "404.html or index.html edited by hand: run scripts/make_fallback.py"
+cmp -s "$G/404.html" 404.html || fail "404.html edited by hand: run scripts/make_fallback.py"
+[ ! -e "$G/index.html" ] || fail "make_fallback.py must not write index.html, that is the homepage"
+python3 -I scripts/seal_home.py --check || fail "homepage security line is out of date"
 rm -rf "$G"
 if [ $# -ge 1 ]; then
   H="$1"; T=$(mktemp)
@@ -47,5 +49,12 @@ if [ $# -ge 1 ]; then
   C=$(curl -sS -o "$T" -w '%{http_code}' "$H/invite/abc")
   grep -q "opens in the Public Spirit app" "$T" || fail "invite page missing (status $C)"
   echo "invite page: status $C, fallback shown"
+  for P in index support privacy terms refunds; do
+    U="$H/$P.html"; [ "$P" = index ] && U="$H/"
+    C=$(curl -sS -o "$T" -w '%{http_code}' "$U")
+    [ "$C" = 200 ] || fail "$U answered $C"
+    cmp -s "$T" "$P.html" || fail "$U is not the copy in this folder"
+    echo "$U: 200, same as this folder"
+  done
 fi
 echo "OK"

@@ -1,5 +1,6 @@
-"""Builds 404.html and index.html in the approved look, taking the style, header and footer from support.html.
+"""Builds 404.html in the approved look, taking the style, header and footer from support.html.
 GitHub Pages shows 404.html for every /coach/... and /invite/... address, so its links and font use paths from the root.
+It never touches index.html: that is the homepage, written by hand (see scripts/seal_home.py).
 Run: python3 -I scripts/make_fallback.py   (from the repo root)"""
 import base64, hashlib, re
 src = open("support.html").read()
@@ -51,7 +52,4 @@ def page(title, label, h1, lede, js=""):
 open("404.html", "w").write(page("Public Spirit", "Link",
     '<h1 id="what">This link opens in the Public Spirit app on iPhone.</h1>',
     '<div id="app"><p>Have the app? <a id="open" href="publicspirit://">Open it in the app</a>.</p><p>Public Spirit is coming soon to the App Store.</p></div>', JS))
-open("index.html", "w").write(page("Public Spirit", "Public Spirit",
-    '<h1>Public Spirit is coming soon to the App Store.</h1>',
-    '<p>Questions? See <a href="/support.html">Support</a>.</p>'))
-print("built 404.html, index.html")
+print("built 404.html")
