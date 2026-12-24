@@ -51,4 +51,4 @@ th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:
 .entry #app{margin-top:10px}.entry #app p+p{margin-top:12px;color:#666;font-size:12px;line-height:18px}
 .entry .pill{display:grid;place-items:center;height:50px;margin-top:12px;border-radius:25px;background:#000;color:#fff;font:500 16px/24px Inter,sans-serif;text-decoration:none;max-width:420px}
 .entry .pill:hover{color:#fff;background:#222}.entry .pill:active{background:var(--blue)}
-@media(max-height:480px){.entry h1{min-height:0}.entry .say{margin-top:10px}}
+@media(max-height:480px){.entry main{padding-top:14px;padding-bottom:14px}.entry .lock{padding-right:56px}.entry h1{min-height:0}.entry .say{margin-top:10px}}
