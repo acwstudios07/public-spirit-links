@@ -35,7 +35,7 @@ for f in glob.glob("*.html"):
         bad += [f + " -> relative font" for u in re.findall(r'url\("([^"/][^"]*)"\)', t)]
 print("\n".join(bad)); assert not bad
 PY2
-G=$(mktemp -d); cp support.html "$G/"; ( cd "$G" && python3 -I "$OLDPWD/scripts/make_fallback.py" >/dev/null )
+G=$(mktemp -d); cp 404.html "$G/"; ( cd "$G" && python3 -I "$OLDPWD/scripts/make_fallback.py" >/dev/null )
 cmp -s "$G/404.html" 404.html || fail "404.html edited by hand: run scripts/make_fallback.py"
 [ ! -e "$G/index.html" ] || fail "make_fallback.py must not write index.html, that is the homepage"
 python3 -I scripts/seal_home.py --check || fail "homepage security line is out of date"

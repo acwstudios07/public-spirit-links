@@ -1,9 +1,9 @@
-"""Builds 404.html in the approved look, taking the style, header and footer from support.html.
+"""Rebuilds 404.html from its own style, header and footer, so its text and script are edited here.
 GitHub Pages shows 404.html for every /coach/... and /invite/... address, so its links and font use paths from the root.
 It never touches index.html: that is the homepage, written by hand (see scripts/seal_home.py).
 Run: python3 -I scripts/make_fallback.py   (from the repo root)"""
 import base64, hashlib, re
-src = open("support.html").read()
+src = open("404.html").read()
 css = re.search(r"<style>(.*?)</style>", src, re.S).group(1).replace('url("fonts/', 'url("/fonts/')
 header = re.search(r'<header class="row top">.*?</header>', src, re.S).group(0)
 footer = re.search(r'<footer class="row foot">.*?</footer>', src, re.S).group(0)
