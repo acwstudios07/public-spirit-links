@@ -8,6 +8,7 @@ AST = re.search(r'<svg id="ast".*?</svg>', home).group(0)
 BUTTON = re.search(r'<button id="pt".*?</button>', home).group(0).replace("<button ", "<button hidden ", 1)
 CSP = "default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"
 CURRENT = ' aria-current="page"'
+NONE = ''
 TITLES = {"Privacy Policy": "Privacy<br>Policy", "Terms of Use": "Terms<br>of Use", "Refund and Cancellation Policy": "Refund and<br>Cancellation<br>Policy"}
 def words(h): return "".join(html.unescape(re.sub(r"<[^>]+>", "", h)).split())
 def find(pattern, text):
@@ -32,7 +33,7 @@ def page(slug, src):
     size = " long" if h1.count(" ") > 2 and slug != "support" else ""
     body = f'<section class="first"><div class="lock{size}">{big}{AST}</div><div class="under">{under}</div></section>{rest}'
     if words(body) != words(before): sys.exit(slug + ": words changed, nothing written")
-    links = "".join(f'<a href="/{s}.html"{CURRENT if s == slug else ''}>{s.title()}</a>' for s in ("privacy", "terms", "refunds"))
+    links = "".join(f'<a href="/{s}.html"{CURRENT if s == slug else NONE}>{s.title()}</a>' for s in ("privacy", "terms", "refunds"))
     return f'''<!doctype html>
 <html lang="en">
 <head>

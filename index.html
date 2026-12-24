@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-FGQHx2yjnWfH8ruFaHqt6qvSHCzDFneipghkcYspQ6I=' 'sha256-3lLNNgYXeg4jR+POi5r6Slofcb9rJvmqrMFGv0gkg9Q='; font-src 'self'; img-src 'self' data:; script-src 'sha256-9ev8r+RWakUQkxrnO2bgk7CEpXLi5tcDhblOG9HznGs='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-h/QUf7l4O3k+tQT79PJxBxGh6FeTABZfUzh0RFm1LwE=' 'sha256-3lLNNgYXeg4jR+POi5r6Slofcb9rJvmqrMFGv0gkg9Q='; font-src 'self'; img-src 'self' data:; script-src 'sha256-9ev8r+RWakUQkxrnO2bgk7CEpXLi5tcDhblOG9HznGs='; base-uri 'none'; form-action 'none'">
 <title>Public Spirit</title>
 <meta name="description" content="A place to learn what you feel, and how you feel, through training. Made by ACW STUDIO.">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -55,7 +55,7 @@ svg{display:block;overflow:visible}svg path{fill:#000;stroke:#000;stroke-width:.
 
 /* Footer */
 #foot{position:absolute;z-index:3;left:var(--e);right:var(--e);bottom:0;height:46px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);background:#fff;font-size:12px;font-weight:500;white-space:nowrap}
-#foot div{display:flex;gap:4px}#foot a{text-decoration:none;padding:12px 5px;margin-right:-5px}#foot a:hover{color:var(--blue)}
+#foot div{display:flex;align-items:baseline;gap:4px}#foot a{text-decoration:none;padding:12px 5px;margin-right:-5px}#foot a:hover{color:var(--blue)}
 @container(max-width:699px){#foot .w{display:none}}
 @container(max-width:350px){#foot{font-size:11px;gap:4px}}
 
@@ -66,7 +66,7 @@ svg{display:block;overflow:visible}svg path{fill:#000;stroke:#000;stroke-width:.
 #discs{visibility:hidden;position:absolute;z-index:5;left:var(--e);right:var(--e);bottom:var(--e);display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #discs a{aspect-ratio:1;border-radius:50%;background:rgba(226,226,226,.93);display:grid;place-items:center;font:400 15px/20px var(--mono);text-decoration:none;transform:rotate(-30deg);will-change:transform}
 #discs a:hover{background:#D6D6D6}#discs a:active{background:var(--blue);color:#fff}
-@container(min-width:700px) or (max-height:480px){#discs{grid-template-columns:repeat(4,1fr)}}
+@container(min-width:700px) or (orientation:landscape){#discs{grid-template-columns:repeat(4,1fr)}}
 @container(min-width:700px){#discs a{font-size:clamp(15px,1.4cqw,20px)}}
 </style>
 <noscript><style>#pt,#discs,#veil{display:none!important}#about,#contact,#foot,#base{position:static}#foot{margin:0 var(--e)}#s{height:auto;container-type:inline-size}#base{padding:15vh var(--e) 0}</style></noscript>
